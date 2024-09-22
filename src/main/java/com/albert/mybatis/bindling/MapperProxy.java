@@ -1,6 +1,47 @@
-package com.albert.mybatis.bindling;/**
+package com.albert.mybatis.bindling;
+
+import java.io.Serializable;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.util.Map;
+
+/**
+ * 采用代理模式，将操作数据库的细节封装到代理类中
+ * <p>
+ * 每个mapper里面的方法都通过代理类代理实现
+ *
  * @author yangjunwei
  * @date 2024/9/18
  */
-public class MapperProxy {
+public class MapperProxy<T> implements InvocationHandler, Serializable {
+
+    private static final long serialVersionUID = -6424540398559729838L;
+
+    /**
+     * 封装了mapper方法对应的SQL
+     * 以mapperName+methodName作为key
+     * value为SQL语句
+     */
+    private final Map<String, String> sqlSession;
+
+    private Class<T> mapperInterface;
+
+    public MapperProxy(Map<String, String> sqlSession, Class<T> mapperInterface) {
+        this.sqlSession = sqlSession;
+        this.mapperInterface = mapperInterface;
+    }
+
+    @Override
+    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+        //方法的提供类
+        //如果是Object提供的toString和hashCode是不需要代理的
+        if (method.getDeclaringClass().equals(Object.class)) {
+            return method.invoke(this, args);
+        }
+        String key = mapperInterface.getName() + "." + method.getName();
+        System.out.println(key);
+        return "你的mapper方法被代理了！" + sqlSession.get(key);
+    }
+
+
 }
