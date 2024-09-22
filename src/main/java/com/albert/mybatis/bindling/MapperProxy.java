@@ -1,5 +1,7 @@
 package com.albert.mybatis.bindling;
 
+import com.albert.mybatis.session.SqlSession;
+
 import java.io.Serializable;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -22,11 +24,11 @@ public class MapperProxy<T> implements InvocationHandler, Serializable {
      * 以mapperName+methodName作为key
      * value为SQL语句
      */
-    private final Map<String, String> sqlSession;
+    private final SqlSession sqlSession;
 
     private Class<T> mapperInterface;
 
-    public MapperProxy(Map<String, String> sqlSession, Class<T> mapperInterface) {
+    public MapperProxy(SqlSession sqlSession, Class<T> mapperInterface) {
         this.sqlSession = sqlSession;
         this.mapperInterface = mapperInterface;
     }
@@ -37,10 +39,10 @@ public class MapperProxy<T> implements InvocationHandler, Serializable {
         //如果是Object提供的toString和hashCode是不需要代理的
         if (method.getDeclaringClass().equals(Object.class)) {
             return method.invoke(this, args);
+        }else{
+            //TODO selectOne
+            return sqlSession.selectOne(method.getName(),args);
         }
-        String key = mapperInterface.getName() + "." + method.getName();
-        System.out.println(key);
-        return "你的mapper方法被代理了！" + sqlSession.get(key);
     }
 
 

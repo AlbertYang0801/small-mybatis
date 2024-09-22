@@ -1,8 +1,14 @@
 package com.albert.mybatis.test;
 
 import com.albert.mybatis.bindling.MapperProxyFactory;
+import com.albert.mybatis.bindling.MapperRegistry;
+import com.albert.mybatis.session.SqlSession;
+import com.albert.mybatis.session.SqlSessionFactory;
+import com.albert.mybatis.session.defaults.DefaultSqlSessionFactory;
 import com.albert.mybatis.test.dao.IUserDao;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -13,18 +19,39 @@ import java.util.Map;
  */
 public class TestProxy {
 
+    Logger logger = LoggerFactory.getLogger(TestProxy.class);
+
     @Test
     public void testProxy(){
         //代理mapper
-        MapperProxyFactory<IUserDao> mapperProxyFactory = new MapperProxyFactory<>(IUserDao.class);
+//        MapperProxyFactory<IUserDao> mapperProxyFactory = new MapperProxyFactory<>(IUserDao.class);
+//
+//        Map<String,String> sqlSessionMap = new HashMap<>();
+//        sqlSessionMap.put("com.albert.mybatis.test.dao.IUserDao.queryUserName","模拟SQL执行");
+//
+//        //这里实际上调用的是代理类的逻辑
+//        IUserDao iUserDao = mapperProxyFactory.newInstance(sqlSessionMap);
+//        String result = iUserDao.queryUserName();
+//        System.out.println(result);
+    }
 
-        Map<String,String> sqlSessionMap = new HashMap<>();
-        sqlSessionMap.put("com.albert.mybatis.test.dao.IUserDao.queryUserName","模拟SQL执行");
+    @Test
+    public void test_MapperProxyFactory() {
+        // 1. 注册 Mapper
+        MapperRegistry registry = new MapperRegistry();
+        registry.addMappers("com.albert.mybatis.test.dao");
 
-        //这里实际上调用的是代理类的逻辑
-        IUserDao iUserDao = mapperProxyFactory.newInstance(sqlSessionMap);
-        String result = iUserDao.queryUserName();
-        System.out.println(result);
+        // 2. 从 SqlSession 工厂获取 Session
+        SqlSessionFactory sqlSessionFactory = new DefaultSqlSessionFactory(registry);
+        SqlSession sqlSession = sqlSessionFactory.openSession();
+
+        // 3. 获取映射器对象
+        //获取的是代理后的对象
+        IUserDao userDao = sqlSession.getMapper(IUserDao.class);
+
+        // 4. 测试验证
+        String res = userDao.queryUserName("10001");
+        logger.info("测试结果：{}", res);
     }
 
 

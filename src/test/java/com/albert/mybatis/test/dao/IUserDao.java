@@ -6,6 +6,6 @@ package com.albert.mybatis.test.dao;
  */
 public interface IUserDao {
 
-    String queryUserName();
+    String queryUserName(String userId);
 
 }
