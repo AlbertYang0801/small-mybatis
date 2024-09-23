@@ -5,7 +5,6 @@ import com.albert.mybatis.session.SqlSession;
 import java.io.Serializable;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
-import java.util.Map;
 
 /**
  * 采用代理模式，将操作数据库的细节封装到代理类中

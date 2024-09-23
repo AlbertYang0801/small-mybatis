@@ -1,6 +1,6 @@
 package com.albert.mybatis.session.defaults;
 
-import com.albert.mybatis.bindling.MapperRegistry;
+import com.albert.mybatis.session.Configuration;
 import com.albert.mybatis.session.SqlSession;
 
 /**
@@ -13,10 +13,10 @@ public class DefaultSqlSession implements SqlSession {
     /**
      * 映射器注册机
      */
-    private MapperRegistry mapperRegistry;
+    private Configuration configuration;
 
-    public DefaultSqlSession(MapperRegistry mapperRegistry) {
-        this.mapperRegistry = mapperRegistry;
+    public DefaultSqlSession(Configuration mapperRegistry) {
+        this.configuration = mapperRegistry;
     }
 
     @Override
@@ -31,7 +31,7 @@ public class DefaultSqlSession implements SqlSession {
 
     @Override
     public <T> T getMapper(Class<T> type) {
-        return mapperRegistry.getMapper(type, this);
+        return configuration.getMapper(type, this);
     }
 
 

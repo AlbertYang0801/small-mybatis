@@ -1,6 +1,7 @@
 package com.albert.mybatis.session.defaults;
 
 import com.albert.mybatis.bindling.MapperRegistry;
+import com.albert.mybatis.session.Configuration;
 import com.albert.mybatis.session.SqlSession;
 import com.albert.mybatis.session.SqlSessionFactory;
 
@@ -10,15 +11,15 @@ import com.albert.mybatis.session.SqlSessionFactory;
  */
 public class DefaultSqlSessionFactory implements SqlSessionFactory {
 
-    private final MapperRegistry mapperRegistry;
+    private final Configuration configuration;
 
-    public DefaultSqlSessionFactory(MapperRegistry mapperRegistry){
-        this.mapperRegistry = mapperRegistry;
+    public DefaultSqlSessionFactory(Configuration configuration){
+        this.configuration = configuration;
     }
 
     @Override
     public SqlSession openSession() {
-        return new DefaultSqlSession(mapperRegistry);
+        return new DefaultSqlSession(configuration);
     }
 
 

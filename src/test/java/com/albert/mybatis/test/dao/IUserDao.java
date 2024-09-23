@@ -8,4 +8,7 @@ public interface IUserDao {
 
     String queryUserName(String userId);
 
+    String queryUserInfoById(String uId);
+
+
 }
