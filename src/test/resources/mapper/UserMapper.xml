@@ -1,9 +1,9 @@
 <mapper namespace="com.albert.mybatis.test.dao.IUserDao">
 
-    <select id="queryUserInfoById" parameterType="java.lang.Long" resultType="com.albert.mybatis.test.entity.UserDo">
+    <select id="queryUserInfoById" parameterType="java.lang.Long" resultType="com.albert.mybatis.test.entity.User">
         SELECT id, userId, userHead, createTime
         FROM user
-        where id = #{id}
+        where userId = #{id}
     </select>
 
 </mapper>

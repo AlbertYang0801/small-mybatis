@@ -2,8 +2,10 @@ package com.albert.mybatis.bindling;
 
 import com.albert.mybatis.session.SqlSession;
 
+import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 代理类按照 mapperName+methodName作为key存在factory里面
@@ -18,8 +20,18 @@ public class MapperProxyFactory<T> {
      */
     private final Class<T> mapperInterface;
 
+    /**
+     * 公共methodCache
+     */
+    private Map<Method, MapperMethod> methodCache = new ConcurrentHashMap<>();
+
+
     public MapperProxyFactory(Class<T> mapperInterface) {
         this.mapperInterface = mapperInterface;
+    }
+
+    public Map<Method, MapperMethod> getMethodCache() {
+        return methodCache;
     }
 
     /**
@@ -29,7 +41,7 @@ public class MapperProxyFactory<T> {
      * @return
      */
     public T newInstance(SqlSession session) {
-        MapperProxy<T> tMapperProxy = new MapperProxy<>(session, mapperInterface);
+        MapperProxy<T> tMapperProxy = new MapperProxy<>(session, mapperInterface, methodCache);
         //创建代理类
         //mapperInterface.getClassLoader() 类加载器
         //new Class[]{mapperInterface} 代理类需要实现的接口

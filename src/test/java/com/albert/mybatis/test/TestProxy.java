@@ -8,6 +8,7 @@ import com.albert.mybatis.session.SqlSessionFactory;
 import com.albert.mybatis.session.SqlSessionFactoryBuilder;
 import com.albert.mybatis.session.defaults.DefaultSqlSessionFactory;
 import com.albert.mybatis.test.dao.IUserDao;
+import com.albert.mybatis.test.entity.User;
 import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -69,8 +70,8 @@ public class TestProxy {
         IUserDao userDao = sqlSession.getMapper(IUserDao.class);
 
         // 3. 测试验证
-        String res = userDao.queryUserInfoById("10001");
-        logger.info("测试结果：{}", res);
+        User user = userDao.queryUserInfoById("10001");
+        logger.info("测试结果：{}", user.getUserId());
     }
 
 
