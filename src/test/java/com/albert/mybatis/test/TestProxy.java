@@ -71,7 +71,7 @@ public class TestProxy {
 
         // 3. 测试验证
         User user = userDao.queryUserInfoById("10001");
-        logger.info("测试结果：{}", user.getUserId());
+        logger.info("测试结果：{}", user.toString());
     }
 
 
