@@ -1,12 +1,9 @@
 package com.albert.mybatis.test;
 
-import com.albert.mybatis.bindling.MapperProxyFactory;
-import com.albert.mybatis.bindling.MapperRegistry;
 import com.albert.mybatis.io.Resources;
 import com.albert.mybatis.session.SqlSession;
 import com.albert.mybatis.session.SqlSessionFactory;
 import com.albert.mybatis.session.SqlSessionFactoryBuilder;
-import com.albert.mybatis.session.defaults.DefaultSqlSessionFactory;
 import com.albert.mybatis.test.dao.IUserDao;
 import com.albert.mybatis.test.entity.User;
 import org.junit.Test;
@@ -15,8 +12,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * @author yangjunwei

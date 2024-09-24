@@ -1,6 +1,5 @@
 package com.albert.mybatis.session.defaults;
 
-import com.albert.mybatis.bindling.MapperRegistry;
 import com.albert.mybatis.session.Configuration;
 import com.albert.mybatis.session.SqlSession;
 import com.albert.mybatis.session.SqlSessionFactory;

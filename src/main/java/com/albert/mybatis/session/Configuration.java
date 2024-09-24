@@ -1,12 +1,13 @@
 package com.albert.mybatis.session;
 
 import com.albert.mybatis.bindling.MapperRegistry;
+import com.albert.mybatis.datasource.UnpooledDataSource.UnpooledDataSourceFactory;
 import com.albert.mybatis.datasource.druid.DruidDataSourceFactory;
+import com.albert.mybatis.datasource.pooled.PooledDataSourceFactory;
 import com.albert.mybatis.mapping.Environment;
 import com.albert.mybatis.mapping.MappedStatement;
 import com.albert.mybatis.transaction.jdbc.JdbcTransactionFactory;
 import com.albert.mybatis.type.TypeAliasRegistry;
-import com.alibaba.druid.pool.DruidDataSource;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,6 +45,11 @@ public class Configuration {
         typeAliasRegistry.registerAlias("JDBC", JdbcTransactionFactory.class);
         //Druid数据源
         typeAliasRegistry.registerAlias("DRUID", DruidDataSourceFactory.class);
+
+        //无池化数据连接池
+        typeAliasRegistry.registerAlias("UNPOOLED", UnpooledDataSourceFactory.class);
+        //有池化数据连接池
+        typeAliasRegistry.registerAlias("POOLED", PooledDataSourceFactory.class);
     }
 
 

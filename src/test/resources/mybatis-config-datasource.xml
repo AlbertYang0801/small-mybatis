@@ -8,7 +8,7 @@
     <environments default="development">
         <environment id="development">
             <transactionManager type="JDBC"/>
-            <dataSource type="DRUID">
+            <dataSource type="UNPOOLED">
                 <property name="driver" value="com.mysql.jdbc.Driver"/>
                 <property name="url" value="jdbc:mysql://10.10.102.83:3306/mybatis?useUnicode=true&amp;useSSL=false"/>
                 <property name="username" value="buynow"/>

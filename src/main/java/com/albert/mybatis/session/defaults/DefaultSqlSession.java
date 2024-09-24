@@ -43,7 +43,7 @@ public class DefaultSqlSession implements SqlSession {
             Connection connection = environment.getDataSource().getConnection();
 
             BoundSql boundSql = mappedStatement.getBoundSql();
-            //未动态拼接后的SQL select * from user where id = ?
+            //TODO 未动态拼接后的SQL select * from user where id = ?
             PreparedStatement preparedStatement = connection.prepareStatement(boundSql.getSql());
             preparedStatement.setLong(1, Long.parseLong(((Object[]) parameter)[0].toString()));
             ResultSet resultSet = preparedStatement.executeQuery();
