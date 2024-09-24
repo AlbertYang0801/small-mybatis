@@ -4,10 +4,19 @@ import com.albert.mybatis.bindling.MapperRegistry;
 import com.albert.mybatis.datasource.UnpooledDataSource.UnpooledDataSourceFactory;
 import com.albert.mybatis.datasource.druid.DruidDataSourceFactory;
 import com.albert.mybatis.datasource.pooled.PooledDataSourceFactory;
+import com.albert.mybatis.executor.Executor;
+import com.albert.mybatis.executor.SimpleExecutor;
+import com.albert.mybatis.executor.resultset.DefaultResultSetHandler;
+import com.albert.mybatis.executor.resultset.ResultSetHandler;
+import com.albert.mybatis.executor.statement.PreparedStatementHandler;
+import com.albert.mybatis.executor.statement.StatementHandler;
+import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.Environment;
 import com.albert.mybatis.mapping.MappedStatement;
+import com.albert.mybatis.transaction.Transaction;
 import com.albert.mybatis.transaction.jdbc.JdbcTransactionFactory;
 import com.albert.mybatis.type.TypeAliasRegistry;
+import sun.plugin2.main.server.ResultHandler;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -87,6 +96,18 @@ public class Configuration {
 
     public void setEnvironment(Environment environment) {
         this.environment = environment;
+    }
+
+    public ResultSetHandler newResultSetHandler(Executor executor, MappedStatement mappedStatement, BoundSql boundSql) {
+        return new DefaultResultSetHandler(executor, mappedStatement, boundSql);
+    }
+
+    public Executor newExecutor(Transaction transaction) {
+        return new SimpleExecutor(this, transaction);
+    }
+
+    public StatementHandler newStatementHandler(Executor executor, MappedStatement mappedStatement, Object parameter, ResultHandler resultHandler, BoundSql boundSql) {
+        return new PreparedStatementHandler(executor, mappedStatement, parameter, resultHandler, boundSql);
     }
 
 

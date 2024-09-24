@@ -1,5 +1,7 @@
 package com.albert.mybatis.datasource.UnpooledDataSource;
 
+import org.slf4j.LoggerFactory;
+
 import javax.sql.DataSource;
 import java.io.PrintWriter;
 import java.sql.*;
@@ -15,6 +17,8 @@ import java.util.logging.Logger;
  * @author yjw
  */
 public class UnpooledDataSource implements DataSource {
+
+    org.slf4j.Logger logger = LoggerFactory.getLogger(UnpooledDataSource.class);
 
     private ClassLoader driverClassLoader;
     // 驱动配置，也可以扩展属性信息 driver.encoding=UTF8
@@ -128,6 +132,7 @@ public class UnpooledDataSource implements DataSource {
         if (defaultTransactionIsolationLevel != null) {
             connection.setTransactionIsolation(defaultTransactionIsolationLevel);
         }
+        logger.info("Created connection " + connection.hashCode() + ".");
         return connection;
     }
 

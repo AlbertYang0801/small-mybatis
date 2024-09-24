@@ -19,7 +19,7 @@ import java.util.logging.Logger;
  */
 public class PooledDataSource implements DataSource {
 
-    private org.slf4j.Logger logger = LoggerFactory.getLogger(PooledDataSource.class);
+    private final org.slf4j.Logger logger = LoggerFactory.getLogger(PooledDataSource.class);
 
     // 池状态
     private final PoolState state = new PoolState(this);
