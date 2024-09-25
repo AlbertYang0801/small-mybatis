@@ -65,7 +65,7 @@ public class TestProxy {
         IUserDao userDao = sqlSession.getMapper(IUserDao.class);
 
         // 3. 测试验证
-        User user = userDao.queryUserInfoById("10001");
+        User user = userDao.queryUserInfoById("1");
         logger.info("测试结果：{}", user.toString());
     }
 
@@ -81,7 +81,7 @@ public class TestProxy {
 
         // 3. 测试验证
         for (int i = 0; i < 50; i++) {
-            User user = userDao.queryUserInfoById("10001");
+            User user = userDao.queryUserInfoById("1");
             logger.info("测试结果：{}", user.toString());
         }
     }

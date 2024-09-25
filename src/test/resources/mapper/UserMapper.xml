@@ -3,7 +3,7 @@
     <select id="queryUserInfoById" parameterType="java.lang.Long" resultType="com.albert.mybatis.test.entity.User">
         SELECT id, userId, userHead, createTime
         FROM user
-        where userId = #{id}
+        where id = #{id}
     </select>
 
 </mapper>

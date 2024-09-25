@@ -3,7 +3,6 @@ package com.albert.mybatis.executor.resultset;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
-import java.util.concurrent.Executors;
 
 /**
  * 结果集处理器

@@ -19,9 +19,11 @@ public class MappedStatement {
     private Configuration configuration;
 
     //mapperName+methodName
+    //com.albert.mybatis.test.dao.IUserDao.queryUserInfoById
     private String id;
+
     /**
-     * SQL类型
+     * SQL类型 SELECT
      */
     private SqlCommandType sqlCommandType;
 

@@ -17,6 +17,7 @@ import java.util.List;
  */
 public interface Executor {
 
+    ResultHandler NO_RESULT_HANDLER = null;
 
     <E> List<E> query(MappedStatement ms, Object parameter, ResultHandler resultHandler, BoundSql boundSql);
 

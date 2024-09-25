@@ -28,9 +28,9 @@ public class MapperProxy<T> implements InvocationHandler, Serializable {
 
     private Class<T> mapperInterface;
 
-    private final Map<Method,MapperMethod> methodCache;
+    private final Map<Method, MapperMethod> methodCache;
 
-    public MapperProxy(SqlSession sqlSession, Class<T> mapperInterface,Map<Method,MapperMethod> methodCache) {
+    public MapperProxy(SqlSession sqlSession, Class<T> mapperInterface, Map<Method, MapperMethod> methodCache) {
         this.sqlSession = sqlSession;
         this.mapperInterface = mapperInterface;
         this.methodCache = methodCache;
@@ -42,10 +42,10 @@ public class MapperProxy<T> implements InvocationHandler, Serializable {
         //如果是Object提供的toString和hashCode是不需要代理的
         if (method.getDeclaringClass().equals(Object.class)) {
             return method.invoke(this, args);
-        }else{
+        } else {
             //反射执行SQL的地方
             final MapperMethod mapperMethod = cachedMapperMethod(method);
-            return mapperMethod.execute(sqlSession,args);
+            return mapperMethod.execute(sqlSession, args);
         }
     }
 

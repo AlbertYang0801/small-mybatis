@@ -7,11 +7,9 @@ import com.albert.mybatis.mapping.MappedStatement;
 import com.albert.mybatis.session.Configuration;
 import sun.plugin2.main.server.ResultHandler;
 
-import java.sql.Statement;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.Collections;
-import java.util.List;
+import java.sql.Statement;
 
 /**
  * @author yangjunwei
@@ -41,7 +39,6 @@ public abstract class BaseStatementHandler implements StatementHandler {
         this.resultSetHandler = configuration.newResultSetHandler(executor, mappedStatement, boundSql);
     }
 
-
     @Override
     public Statement prepare(Connection connection) throws SQLException {
         Statement statement = null;
@@ -50,7 +47,7 @@ public abstract class BaseStatementHandler implements StatementHandler {
             statement = instantiateStatement(connection);
             //参数设置
             statement.setQueryTimeout(350);
-            statement.setFetchDirection(10000);
+            statement.setFetchSize(10000);
             return statement;
         } catch (Exception e) {
             throw new RuntimeException(e);

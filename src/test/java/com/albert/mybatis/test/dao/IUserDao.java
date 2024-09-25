@@ -10,7 +10,7 @@ public interface IUserDao {
 
     String queryUserName(String userId);
 
-    User queryUserInfoById(String uId);
+    User queryUserInfoById(String id);
 
 
 }

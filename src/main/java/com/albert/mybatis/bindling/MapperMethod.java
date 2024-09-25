@@ -62,8 +62,10 @@ public class MapperMethod {
     public static class SqlCommand {
 
         //mapperName+methodName
+        //com.albert.mybatis.test.dao.IUserDao.queryUserInfoById
         private final String name;
 
+        //SELECT
         private final SqlCommandType type;
 
         public SqlCommand(Configuration configuration, Class<?> mapperInterface, Method method) {
