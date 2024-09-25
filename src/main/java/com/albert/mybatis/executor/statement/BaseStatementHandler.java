@@ -5,7 +5,7 @@ import com.albert.mybatis.executor.resultset.ResultSetHandler;
 import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.MappedStatement;
 import com.albert.mybatis.session.Configuration;
-import sun.plugin2.main.server.ResultHandler;
+import com.albert.mybatis.session.ResultHandler;
 
 import java.sql.Connection;
 import java.sql.SQLException;

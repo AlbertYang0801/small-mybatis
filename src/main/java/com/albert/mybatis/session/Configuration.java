@@ -16,7 +16,6 @@ import com.albert.mybatis.mapping.MappedStatement;
 import com.albert.mybatis.transaction.Transaction;
 import com.albert.mybatis.transaction.jdbc.JdbcTransactionFactory;
 import com.albert.mybatis.type.TypeAliasRegistry;
-import sun.plugin2.main.server.ResultHandler;
 
 import java.util.HashMap;
 import java.util.Map;

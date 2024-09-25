@@ -3,9 +3,9 @@ package com.albert.mybatis.executor;
 import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.MappedStatement;
 import com.albert.mybatis.session.Configuration;
+import com.albert.mybatis.session.ResultHandler;
 import com.albert.mybatis.transaction.Transaction;
 import org.slf4j.LoggerFactory;
-import sun.plugin2.main.server.ResultHandler;
 
 import java.sql.SQLException;
 import java.util.List;

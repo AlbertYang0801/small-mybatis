@@ -4,13 +4,12 @@ import com.albert.mybatis.executor.statement.StatementHandler;
 import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.MappedStatement;
 import com.albert.mybatis.session.Configuration;
+import com.albert.mybatis.session.ResultHandler;
 import com.albert.mybatis.transaction.Transaction;
-import sun.plugin2.main.server.ResultHandler;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Collections;
 import java.util.List;
 
 /**

@@ -1,6 +1,7 @@
 package com.albert.mybatis.executor.statement;
 
-import sun.plugin2.main.server.ResultHandler;
+
+import com.albert.mybatis.session.ResultHandler;
 
 import java.sql.Statement;
 import java.sql.Connection;

@@ -3,7 +3,7 @@ package com.albert.mybatis.executor.statement;
 import com.albert.mybatis.executor.Executor;
 import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.MappedStatement;
-import sun.plugin2.main.server.ResultHandler;
+import com.albert.mybatis.session.ResultHandler;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
