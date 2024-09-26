@@ -10,12 +10,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * @author 小傅哥，微信：fustack
- * @description 元对象
- * @github https://github.com/fuzhengwei
- * @Copyright 公众号：bugstack虫洞栈 | 博客：https://bugstack.cn - 沉淀、分享、成长，让自己和他人都能有所收获！
+ * 元对象
+ *
+ * @author yjw
  */
 public class MetaObject {
+
     // 原对象
     private Object originalObject;
     // 对象包装器
@@ -172,5 +172,6 @@ public class MetaObject {
     public <E> void addAll(List<E> list) {
         objectWrapper.addAll(list);
     }
+
 
 }

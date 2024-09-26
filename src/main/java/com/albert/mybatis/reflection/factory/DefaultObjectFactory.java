@@ -5,10 +5,9 @@ import java.lang.reflect.Constructor;
 import java.util.*;
 
 /**
- * @author 小傅哥，微信：fustack
- * @description 默认对象工厂，所有的对象都有工厂来生成
- * @github https://github.com/fuzhengwei
- * @Copyright 公众号：bugstack虫洞栈 | 博客：https://bugstack.cn - 沉淀、分享、成长，让自己和他人都能有所收获！
+ * 默认对象工厂，所有的对象都有工厂来生成
+ *
+ * @author yjw
  */
 public class DefaultObjectFactory implements ObjectFactory, Serializable {
 
@@ -24,6 +23,14 @@ public class DefaultObjectFactory implements ObjectFactory, Serializable {
         return create(type, null, null);
     }
 
+    /**
+     * create Obj
+     * @param type                Object type 对象类型
+     * @param constructorArgTypes Constructor argument types 参数类型
+     * @param constructorArgs     Constructor argument values 入参
+     * @return
+     * @param <T>
+     */
     @SuppressWarnings("unchecked")
     @Override
     public <T> T create(Class<T> type, List<Class<?>> constructorArgTypes, List<Object> constructorArgs) {

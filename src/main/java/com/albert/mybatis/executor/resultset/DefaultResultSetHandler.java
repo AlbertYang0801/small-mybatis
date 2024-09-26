@@ -39,7 +39,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
     }
 
     /**
-     * 结果集赋值
+     * 采用反射进行结果集赋值
      * 反射调用setXX方法赋值
      * @param resultSet
      * @param clazz
@@ -57,6 +57,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
                 for (int i = 1; i <= columnCount; i++) {
                     Object value = resultSet.getObject(i);
                     String columnName = metaData.getColumnName(i);
+                    //获取set方法
                     String setMethod = "set" + columnName.substring(0, 1).toUpperCase() + columnName.substring(1);
                     Method method;
                     if (value instanceof Timestamp) {
@@ -64,6 +65,7 @@ public class DefaultResultSetHandler implements ResultSetHandler {
                     } else {
                         method = clazz.getMethod(setMethod, value.getClass());
                     }
+                    //反射执行set方法
                     method.invoke(obj, value);
                 }
                 list.add(obj);
