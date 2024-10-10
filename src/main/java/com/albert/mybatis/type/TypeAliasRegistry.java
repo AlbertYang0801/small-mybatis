@@ -7,6 +7,7 @@ import java.util.Map;
 /**
  * 类型别名注册器
  * 包含基本类型、数组类型以及自己定义的事务实现和事务工厂
+ *
  * @author yangjunwei
  * @date 2024/9/23
  */
@@ -34,9 +35,9 @@ public class TypeAliasRegistry {
         TYPE_ALIASES.put(key, type);
     }
 
-    public <T> Class<T> resolveAlias(String string) {
+    public Class<?> resolveAlias(String string) {
         String key = string.toLowerCase(Locale.ENGLISH);
-        return (Class<T>) TYPE_ALIASES.get(key);
+        return TYPE_ALIASES.get(key);
     }
 
 

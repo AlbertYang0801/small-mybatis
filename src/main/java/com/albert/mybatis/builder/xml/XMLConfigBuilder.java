@@ -3,10 +3,7 @@ package com.albert.mybatis.builder.xml;
 import com.albert.mybatis.builder.BaseBuilder;
 import com.albert.mybatis.datasource.DataSourceFactory;
 import com.albert.mybatis.io.Resources;
-import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.Environment;
-import com.albert.mybatis.mapping.MappedStatement;
-import com.albert.mybatis.mapping.SqlCommandType;
 import com.albert.mybatis.session.Configuration;
 import com.albert.mybatis.transaction.TransactionFactory;
 import org.dom4j.Document;
@@ -16,15 +13,15 @@ import org.dom4j.io.SAXReader;
 import org.xml.sax.InputSource;
 
 import javax.sql.DataSource;
+import java.io.InputStream;
 import java.io.Reader;
-import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.List;
+import java.util.Properties;
 
 
 /**
  * Mapper.xml解析器
- *
+ * 解析mapper的配置文件
  * @author yangjunwei
  * @date 2024/9/23
  */
@@ -104,55 +101,66 @@ public class XMLConfigBuilder extends BaseBuilder {
      */
     private void mapperElement(Element mappers) throws Exception {
         List<Element> mapperList = mappers.elements("mapper");
-        for (Element e : mapperList) {
-            //  mapper/UserMapper.xml
-            String resource = e.attributeValue("resource");
-            Reader reader = Resources.getResourceAsReader(resource);
-            SAXReader saxReader = new SAXReader();
-            Document document = saxReader.read(new InputSource(reader));
-            Element root = document.getRootElement();
-            //命名空间 com.albert.mybatis.test.dao.IUserDao
-            String namespace = root.attributeValue("namespace");
+        for (Element element : mapperList) {
+            String resource = element.attributeValue("resource");
+            //加载mapper/xxx.mapper
+            InputStream resourceAsStream = Resources.getResourceAsStream(resource);
 
-            // SELECT
-            //TODO 引入策略模式，支持update、delete、insert等标签
-            List<Element> selectNodes = root.elements("select");
-            for (Element node : selectNodes) {
-                //queryUserInfoById
-                String id = node.attributeValue("id");
-                String parameterType = node.attributeValue("parameterType");
-                String resultType = node.attributeValue("resultType");
+            //解析单个XML
 
-                //SELECT id, userId, userHead, createTime FROM user where id = #{id}
 
-                String sql = node.getText();
-
-                // ? 匹配
-                Map<Integer, String> parameter = new HashMap<>();
-                Pattern pattern = Pattern.compile("(#\\{(.*?)})");
-                Matcher matcher = pattern.matcher(sql);
-                for (int i = 1; matcher.find(); i++) {
-                    String g1 = matcher.group(1);
-                    String g2 = matcher.group(2);
-                    parameter.put(i, g2);
-                    sql = sql.replace(g1, "?");
-                }
-                //mapper全限类名+方法名 作为mapper的id
-                String msId = namespace + "." + id;
-                String nodeName = node.getName();
-                SqlCommandType sqlCommandType = SqlCommandType.valueOf(nodeName.toUpperCase(Locale.ENGLISH));
-
-                // 解析 SQL
-                BoundSql boundSql = new BoundSql(sql, parameter, parameterType, resultType);
-
-                MappedStatement mappedStatement = new MappedStatement.Builder(configuration, msId, sqlCommandType, boundSql).build();
-                // 添加解析 SQL
-                configuration.addMappedStatement(mappedStatement);
-            }
-
-            // 注册Mapper映射器
-            configuration.addMapper(Resources.classForName(namespace));
         }
+
+        //List<Element> mapperList = mappers.elements("mapper");
+        //for (Element e : mapperList) {
+        //    //  mapper/UserMapper.xml
+        //    String resource = e.attributeValue("resource");
+        //    Reader reader = Resources.getResourceAsReader(resource);
+        //    SAXReader saxReader = new SAXReader();
+        //    Document document = saxReader.read(new InputSource(reader));
+        //    Element root = document.getRootElement();
+        //    //命名空间 com.albert.mybatis.test.dao.IUserDao
+        //    String namespace = root.attributeValue("namespace");
+        //
+        //    // SELECT
+        //    //TODO 引入策略模式，支持update、delete、insert等标签
+        //    List<Element> selectNodes = root.elements("select");
+        //    for (Element node : selectNodes) {
+        //        //queryUserInfoById
+        //        String id = node.attributeValue("id");
+        //        String parameterType = node.attributeValue("parameterType");
+        //        String resultType = node.attributeValue("resultType");
+        //
+        //        //SELECT id, userId, userHead, createTime FROM user where id = #{id}
+        //
+        //        String sql = node.getText();
+        //
+        //        // ? 匹配
+        //        Map<Integer, String> parameter = new HashMap<>();
+        //        Pattern pattern = Pattern.compile("(#\\{(.*?)})");
+        //        Matcher matcher = pattern.matcher(sql);
+        //        for (int i = 1; matcher.find(); i++) {
+        //            String g1 = matcher.group(1);
+        //            String g2 = matcher.group(2);
+        //            parameter.put(i, g2);
+        //            sql = sql.replace(g1, "?");
+        //        }
+        //        //mapper全限类名+方法名 作为mapper的id
+        //        String msId = namespace + "." + id;
+        //        String nodeName = node.getName();
+        //        SqlCommandType sqlCommandType = SqlCommandType.valueOf(nodeName.toUpperCase(Locale.ENGLISH));
+        //
+        //        // 解析 SQL
+        //        BoundSql boundSql = new BoundSql(sql, parameter, parameterType, resultType);
+        //
+        //        MappedStatement mappedStatement = new MappedStatement.Builder(configuration, msId, sqlCommandType, boundSql).build();
+        //        // 添加解析 SQL
+        //        configuration.addMappedStatement(mappedStatement);
+        //    }
+        //
+        //    // 注册Mapper映射器
+        //    configuration.addMapper(Resources.classForName(namespace));
+        //}
     }
 
 

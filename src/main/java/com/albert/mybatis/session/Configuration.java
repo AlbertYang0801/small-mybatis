@@ -13,12 +13,18 @@ import com.albert.mybatis.executor.statement.StatementHandler;
 import com.albert.mybatis.mapping.BoundSql;
 import com.albert.mybatis.mapping.Environment;
 import com.albert.mybatis.mapping.MappedStatement;
+import com.albert.mybatis.reflection.MetaObject;
+import com.albert.mybatis.reflection.factory.DefaultObjectFactory;
+import com.albert.mybatis.reflection.factory.ObjectFactory;
+import com.albert.mybatis.reflection.wrapper.DefaultObjectWrapperFactory;
+import com.albert.mybatis.reflection.wrapper.ObjectWrapperFactory;
+import com.albert.mybatis.scripting.LanguageDriverRegistry;
 import com.albert.mybatis.transaction.Transaction;
 import com.albert.mybatis.transaction.jdbc.JdbcTransactionFactory;
 import com.albert.mybatis.type.TypeAliasRegistry;
+import com.albert.mybatis.type.TypeHandlerRegistry;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * 配置项
@@ -47,6 +53,23 @@ public class Configuration {
      * 类型别名注册机
      */
     protected final TypeAliasRegistry typeAliasRegistry = new TypeAliasRegistry();
+
+    /**
+     * 类型处理器注册机
+     */
+    protected final TypeHandlerRegistry typeHandlerRegistry = new TypeHandlerRegistry();
+
+    /**
+     * 对象工厂和对象包装器工厂
+     */
+    protected ObjectFactory objectFactory = new DefaultObjectFactory();
+    protected ObjectWrapperFactory objectWrapperFactory = new DefaultObjectWrapperFactory();
+
+    protected final LanguageDriverRegistry languageRegistry = new LanguageDriverRegistry();
+
+    protected final Set<String> loadResources = new HashSet<>();
+
+    protected String databaseId;
 
     public Configuration() {
         //JDBC事务模版
@@ -77,7 +100,7 @@ public class Configuration {
         return mapperRegistry.hasMapper(type);
     }
 
-    public void addMappedStatement(MappedStatement ms) {
+    public void aaddMappedStatement(MappedStatement ms) {
         mappedStatements.put(ms.getId(), ms);
     }
 
@@ -87,6 +110,10 @@ public class Configuration {
 
     public TypeAliasRegistry getTypeAliasRegistry() {
         return typeAliasRegistry;
+    }
+
+    public TypeHandlerRegistry getTypeHandlerRegistry() {
+        return typeHandlerRegistry;
     }
 
     public Environment getEnvironment() {
@@ -108,6 +135,27 @@ public class Configuration {
     public StatementHandler newStatementHandler(Executor executor, MappedStatement mappedStatement, Object parameter, ResultHandler resultHandler, BoundSql boundSql) {
         return new PreparedStatementHandler(executor, mappedStatement, parameter, resultHandler, boundSql);
     }
+
+    public MetaObject newMetaObject(Object object) {
+        return MetaObject.forObject(object, objectFactory, objectWrapperFactory);
+    }
+
+    public boolean isResourceLoaded(String resource) {
+        return loadResources.contains(resource);
+    }
+
+    public void addLoadedResource(String resource) {
+        loadResources.add(resource);
+    }
+
+    public LanguageDriverRegistry getLanguageRegistry() {
+        return languageRegistry;
+    }
+
+    public String getDatabaseId(){
+        return this.databaseId;
+    }
+
 
 
 }

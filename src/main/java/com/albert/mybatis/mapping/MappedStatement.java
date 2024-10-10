@@ -5,16 +5,16 @@ import com.albert.mybatis.session.Configuration;
 /**
  * 映射语句类
  *
+ *     <select id="selectByType" resultMap="BaseResultMap">
+ *         select * from `integrate_extension`
+ *         where type = #{type} and is_enable = 1
+ *         limit 1
+ *     </select>
+ *
  * @author yangjunwei
  * @date 2024/9/23
  */
 public class MappedStatement {
-
-    //<select id="selectByType" resultMap="BaseResultMap">
-    //    select * from `integrate_extension`
-    //    where type = #{type} and is_enable = 1
-    //    limit 1
-    //</select>
 
     private Configuration configuration;
 
@@ -27,10 +27,9 @@ public class MappedStatement {
      */
     private SqlCommandType sqlCommandType;
 
-    /**
-     * mapper的方法，未完善前的SQL语句
-     */
-    private BoundSql boundSql;
+    private SqlSource sqlSource;
+
+    Class<?> resultType;
 
     MappedStatement() {
         // constructor disabled
@@ -43,11 +42,12 @@ public class MappedStatement {
 
         private MappedStatement mappedStatement = new MappedStatement();
 
-        public Builder(Configuration configuration, String id, SqlCommandType sqlCommandType, BoundSql boundSql) {
+        public Builder(Configuration configuration, String id, SqlCommandType sqlCommandType, SqlSource sqlSource, Class<?> resultType) {
             mappedStatement.configuration = configuration;
             mappedStatement.id = id;
             mappedStatement.sqlCommandType = sqlCommandType;
-            mappedStatement.boundSql = boundSql;
+            mappedStatement.sqlSource = sqlSource;
+            mappedStatement.resultType = resultType;
         }
 
         public MappedStatement build() {
@@ -70,8 +70,12 @@ public class MappedStatement {
         return sqlCommandType;
     }
 
-    public BoundSql getBoundSql() {
-        return boundSql;
+    public SqlSource getSqlSource() {
+        return sqlSource;
+    }
+
+    public Class<?> getResultType() {
+        return resultType;
     }
 
 
